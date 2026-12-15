@@ -1,0 +1,1102 @@
+{
+ "template": "The detector predicts this face is {}.",
+ "weights": "checkpoints/stage_1_ddvqa_diag8/last.pth",
+ "threshold": 0.6,
+ "tags": {
+  "0_000_003.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_012_026.jpg": {
+   "tag": "fake",
+   "prob": 0.995897,
+   "gt": "fake"
+  },
+  "0_024_073.jpg": {
+   "tag": "fake",
+   "prob": 0.999405,
+   "gt": "fake"
+  },
+  "0_035_036.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_044_945.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_048_029.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_078_955.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_114_102.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_138_142.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_158_379.jpg": {
+   "tag": "real",
+   "prob": 0.397767,
+   "gt": "fake"
+  },
+  "0_176_190.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_214_255.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "0_227_169.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_257_420.jpg": {
+   "tag": "fake",
+   "prob": 0.999393,
+   "gt": "fake"
+  },
+  "0_280_249.jpg": {
+   "tag": "fake",
+   "prob": 0.999735,
+   "gt": "fake"
+  },
+  "0_288_321.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_314_347.jpg": {
+   "tag": "fake",
+   "prob": 0.999815,
+   "gt": "fake"
+  },
+  "0_352_319.jpg": {
+   "tag": "fake",
+   "prob": 0.987398,
+   "gt": "fake"
+  },
+  "0_367_371.jpg": {
+   "tag": "fake",
+   "prob": 0.99998,
+   "gt": "fake"
+  },
+  "0_380_358.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "0_384_932.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_386_154.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "0_423_421.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_425_485.jpg": {
+   "tag": "fake",
+   "prob": 0.999756,
+   "gt": "fake"
+  },
+  "0_429_404.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_517_521.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_552_851.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_579_701.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_607_683.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_623_630.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_682_669.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_732_691.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_741_731.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_801_855.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_842_714.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "0_847_906.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "0_865_739.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "0_880_135.jpg": {
+   "tag": "fake",
+   "prob": 0.999997,
+   "gt": "fake"
+  },
+  "0_919_015.jpg": {
+   "tag": "fake",
+   "prob": 0.976803,
+   "gt": "fake"
+  },
+  "0_953_974.jpg": {
+   "tag": "real",
+   "prob": 0.008261,
+   "gt": "fake"
+  },
+  "0_995_233.jpg": {
+   "tag": "fake",
+   "prob": 0.700777,
+   "gt": "fake"
+  },
+  "1_035_036.jpg": {
+   "tag": "fake",
+   "prob": 0.999995,
+   "gt": "fake"
+  },
+  "1_044_945.jpg": {
+   "tag": "real",
+   "prob": 0.007316,
+   "gt": "fake"
+  },
+  "1_048_029.jpg": {
+   "tag": "fake",
+   "prob": 0.989826,
+   "gt": "fake"
+  },
+  "1_078_955.jpg": {
+   "tag": "fake",
+   "prob": 0.866288,
+   "gt": "fake"
+  },
+  "1_158_379.jpg": {
+   "tag": "fake",
+   "prob": 0.896016,
+   "gt": "fake"
+  },
+  "1_161_141.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "1_176_190.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_186_170.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_214_255.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_220_219.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_280_249.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_288_321.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_306_278.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "1_314_347.jpg": {
+   "tag": "fake",
+   "prob": 0.999616,
+   "gt": "fake"
+  },
+  "1_352_319.jpg": {
+   "tag": "fake",
+   "prob": 0.999995,
+   "gt": "fake"
+  },
+  "1_376_381.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "1_380_358.jpg": {
+   "tag": "fake",
+   "prob": 0.982035,
+   "gt": "fake"
+  },
+  "1_384_932.jpg": {
+   "tag": "fake",
+   "prob": 0.913099,
+   "gt": "fake"
+  },
+  "1_386_154.jpg": {
+   "tag": "fake",
+   "prob": 0.872369,
+   "gt": "fake"
+  },
+  "1_388_308.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "1_389_480.jpg": {
+   "tag": "fake",
+   "prob": 0.999551,
+   "gt": "fake"
+  },
+  "1_418_507.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_425_485.jpg": {
+   "tag": "fake",
+   "prob": 0.999975,
+   "gt": "fake"
+  },
+  "1_454_527.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_467_462.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "1_494_445.jpg": {
+   "tag": "fake",
+   "prob": 0.999994,
+   "gt": "fake"
+  },
+  "1_517_521.jpg": {
+   "tag": "fake",
+   "prob": 0.999992,
+   "gt": "fake"
+  },
+  "1_550_452.jpg": {
+   "tag": "fake",
+   "prob": 0.999971,
+   "gt": "fake"
+  },
+  "1_552_851.jpg": {
+   "tag": "fake",
+   "prob": 0.917997,
+   "gt": "fake"
+  },
+  "1_579_701.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "1_625_650.jpg": {
+   "tag": "fake",
+   "prob": 0.999995,
+   "gt": "fake"
+  },
+  "1_695_422.jpg": {
+   "tag": "fake",
+   "prob": 0.999946,
+   "gt": "fake"
+  },
+  "1_732_691.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_821_812.jpg": {
+   "tag": "fake",
+   "prob": 0.999996,
+   "gt": "fake"
+  },
+  "1_842_714.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_862_047.jpg": {
+   "tag": "fake",
+   "prob": 0.995153,
+   "gt": "fake"
+  },
+  "1_880_135.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "1_924_917.jpg": {
+   "tag": "fake",
+   "prob": 0.999474,
+   "gt": "fake"
+  },
+  "1_949_868.jpg": {
+   "tag": "real",
+   "prob": 0.379904,
+   "gt": "fake"
+  },
+  "1_953_974.jpg": {
+   "tag": "fake",
+   "prob": 0.999571,
+   "gt": "fake"
+  },
+  "3_012_026.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "3_024_073.jpg": {
+   "tag": "fake",
+   "prob": 0.999995,
+   "gt": "fake"
+  },
+  "3_035_036.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_044_945.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_078_955.jpg": {
+   "tag": "fake",
+   "prob": 0.999988,
+   "gt": "fake"
+  },
+  "3_114_102.jpg": {
+   "tag": "fake",
+   "prob": 0.999908,
+   "gt": "fake"
+  },
+  "3_158_379.jpg": {
+   "tag": "fake",
+   "prob": 0.999431,
+   "gt": "fake"
+  },
+  "3_161_141.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "3_176_190.jpg": {
+   "tag": "fake",
+   "prob": 0.99686,
+   "gt": "fake"
+  },
+  "3_186_170.jpg": {
+   "tag": "fake",
+   "prob": 0.99999,
+   "gt": "fake"
+  },
+  "3_214_255.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_220_219.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_227_169.jpg": {
+   "tag": "fake",
+   "prob": 0.999988,
+   "gt": "fake"
+  },
+  "3_257_420.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_306_278.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_380_358.jpg": {
+   "tag": "fake",
+   "prob": 0.8701,
+   "gt": "fake"
+  },
+  "3_418_507.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_423_421.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "3_467_462.jpg": {
+   "tag": "fake",
+   "prob": 0.999908,
+   "gt": "fake"
+  },
+  "3_529_633.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_579_701.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_623_630.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_670_661.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "3_695_422.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "3_724_725.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_732_691.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_821_812.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "3_880_135.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_919_015.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_924_917.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "3_949_868.jpg": {
+   "tag": "fake",
+   "prob": 0.999636,
+   "gt": "fake"
+  },
+  "5_000.jpg": {
+   "tag": "fake",
+   "prob": 0.99977,
+   "gt": "real"
+  },
+  "5_003.jpg": {
+   "tag": "real",
+   "prob": 2e-06,
+   "gt": "real"
+  },
+  "5_012.jpg": {
+   "tag": "real",
+   "prob": 0.011444,
+   "gt": "real"
+  },
+  "5_015.jpg": {
+   "tag": "real",
+   "prob": 0.005046,
+   "gt": "real"
+  },
+  "5_024.jpg": {
+   "tag": "real",
+   "prob": 0.002388,
+   "gt": "real"
+  },
+  "5_026.jpg": {
+   "tag": "real",
+   "prob": 0.000511,
+   "gt": "real"
+  },
+  "5_035.jpg": {
+   "tag": "real",
+   "prob": 0.024414,
+   "gt": "real"
+  },
+  "5_036.jpg": {
+   "tag": "real",
+   "prob": 0.257261,
+   "gt": "real"
+  },
+  "5_044.jpg": {
+   "tag": "real",
+   "prob": 0.000313,
+   "gt": "real"
+  },
+  "5_047.jpg": {
+   "tag": "real",
+   "prob": 0.086437,
+   "gt": "real"
+  },
+  "5_048.jpg": {
+   "tag": "real",
+   "prob": 0.0024,
+   "gt": "real"
+  },
+  "5_073.jpg": {
+   "tag": "real",
+   "prob": 0.000483,
+   "gt": "real"
+  },
+  "5_078.jpg": {
+   "tag": "real",
+   "prob": 0.000158,
+   "gt": "real"
+  },
+  "5_158.jpg": {
+   "tag": "real",
+   "prob": 0.016409,
+   "gt": "real"
+  },
+  "5_161.jpg": {
+   "tag": "real",
+   "prob": 0.000512,
+   "gt": "real"
+  },
+  "5_186.jpg": {
+   "tag": "real",
+   "prob": 0.138179,
+   "gt": "real"
+  },
+  "5_214.jpg": {
+   "tag": "real",
+   "prob": 0.000242,
+   "gt": "real"
+  },
+  "5_219.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "real"
+  },
+  "5_220.jpg": {
+   "tag": "real",
+   "prob": 0.011177,
+   "gt": "real"
+  },
+  "5_227.jpg": {
+   "tag": "real",
+   "prob": 0.127151,
+   "gt": "real"
+  },
+  "5_233.jpg": {
+   "tag": "real",
+   "prob": 0.020316,
+   "gt": "real"
+  },
+  "5_249.jpg": {
+   "tag": "real",
+   "prob": 1e-06,
+   "gt": "real"
+  },
+  "5_255.jpg": {
+   "tag": "real",
+   "prob": 0.018959,
+   "gt": "real"
+  },
+  "5_257.jpg": {
+   "tag": "fake",
+   "prob": 0.97236,
+   "gt": "real"
+  },
+  "5_280.jpg": {
+   "tag": "real",
+   "prob": 0.049399,
+   "gt": "real"
+  },
+  "5_288.jpg": {
+   "tag": "real",
+   "prob": 0.007124,
+   "gt": "real"
+  },
+  "5_306.jpg": {
+   "tag": "real",
+   "prob": 0.523762,
+   "gt": "real"
+  },
+  "5_308.jpg": {
+   "tag": "real",
+   "prob": 0.019276,
+   "gt": "real"
+  },
+  "5_314.jpg": {
+   "tag": "real",
+   "prob": 0.496169,
+   "gt": "real"
+  },
+  "5_319.jpg": {
+   "tag": "real",
+   "prob": 1.7e-05,
+   "gt": "real"
+  },
+  "5_347.jpg": {
+   "tag": "real",
+   "prob": 0.000305,
+   "gt": "real"
+  },
+  "5_352.jpg": {
+   "tag": "real",
+   "prob": 0.000123,
+   "gt": "real"
+  },
+  "5_367.jpg": {
+   "tag": "real",
+   "prob": 0.000153,
+   "gt": "real"
+  },
+  "5_371.jpg": {
+   "tag": "real",
+   "prob": 0.001344,
+   "gt": "real"
+  },
+  "5_376.jpg": {
+   "tag": "real",
+   "prob": 0.000298,
+   "gt": "real"
+  },
+  "5_380.jpg": {
+   "tag": "fake",
+   "prob": 0.897521,
+   "gt": "real"
+  },
+  "5_384.jpg": {
+   "tag": "real",
+   "prob": 1.3e-05,
+   "gt": "real"
+  },
+  "5_386.jpg": {
+   "tag": "real",
+   "prob": 0.00659,
+   "gt": "real"
+  },
+  "5_388.jpg": {
+   "tag": "real",
+   "prob": 0.00353,
+   "gt": "real"
+  },
+  "5_389.jpg": {
+   "tag": "real",
+   "prob": 0.000635,
+   "gt": "real"
+  },
+  "5_418.jpg": {
+   "tag": "real",
+   "prob": 0.018621,
+   "gt": "real"
+  },
+  "5_421.jpg": {
+   "tag": "real",
+   "prob": 0.188373,
+   "gt": "real"
+  },
+  "5_422.jpg": {
+   "tag": "fake",
+   "prob": 0.918491,
+   "gt": "real"
+  },
+  "5_423.jpg": {
+   "tag": "real",
+   "prob": 0.003344,
+   "gt": "real"
+  },
+  "5_425.jpg": {
+   "tag": "real",
+   "prob": 5.6e-05,
+   "gt": "real"
+  },
+  "5_429.jpg": {
+   "tag": "fake",
+   "prob": 0.99998,
+   "gt": "real"
+  },
+  "5_445.jpg": {
+   "tag": "real",
+   "prob": 0.005637,
+   "gt": "real"
+  },
+  "5_452.jpg": {
+   "tag": "real",
+   "prob": 0.013746,
+   "gt": "real"
+  },
+  "5_462.jpg": {
+   "tag": "real",
+   "prob": 0.013423,
+   "gt": "real"
+  },
+  "5_467.jpg": {
+   "tag": "real",
+   "prob": 0.224135,
+   "gt": "real"
+  },
+  "5_480.jpg": {
+   "tag": "real",
+   "prob": 0.014271,
+   "gt": "real"
+  },
+  "5_494.jpg": {
+   "tag": "fake",
+   "prob": 0.996137,
+   "gt": "real"
+  },
+  "5_507.jpg": {
+   "tag": "real",
+   "prob": 0.027071,
+   "gt": "real"
+  },
+  "5_521.jpg": {
+   "tag": "real",
+   "prob": 9.9e-05,
+   "gt": "real"
+  },
+  "5_552.jpg": {
+   "tag": "real",
+   "prob": 0.000703,
+   "gt": "real"
+  },
+  "5_579.jpg": {
+   "tag": "real",
+   "prob": 0.000152,
+   "gt": "real"
+  },
+  "5_607.jpg": {
+   "tag": "real",
+   "prob": 0.001461,
+   "gt": "real"
+  },
+  "5_608.jpg": {
+   "tag": "real",
+   "prob": 4.3e-05,
+   "gt": "real"
+  },
+  "5_623.jpg": {
+   "tag": "real",
+   "prob": 0.002723,
+   "gt": "real"
+  },
+  "5_630.jpg": {
+   "tag": "real",
+   "prob": 0.005082,
+   "gt": "real"
+  },
+  "5_633.jpg": {
+   "tag": "real",
+   "prob": 0.104193,
+   "gt": "real"
+  },
+  "5_650.jpg": {
+   "tag": "real",
+   "prob": 0.01182,
+   "gt": "real"
+  },
+  "5_660.jpg": {
+   "tag": "real",
+   "prob": 0.136988,
+   "gt": "real"
+  },
+  "5_670.jpg": {
+   "tag": "real",
+   "prob": 0.000119,
+   "gt": "real"
+  },
+  "5_691.jpg": {
+   "tag": "real",
+   "prob": 0.002657,
+   "gt": "real"
+  },
+  "5_701.jpg": {
+   "tag": "real",
+   "prob": 0.559704,
+   "gt": "real"
+  },
+  "5_714.jpg": {
+   "tag": "real",
+   "prob": 0.000402,
+   "gt": "real"
+  },
+  "5_725.jpg": {
+   "tag": "real",
+   "prob": 0.116647,
+   "gt": "real"
+  },
+  "5_732.jpg": {
+   "tag": "real",
+   "prob": 0.019632,
+   "gt": "real"
+  },
+  "5_739.jpg": {
+   "tag": "real",
+   "prob": 0.001438,
+   "gt": "real"
+  },
+  "5_755.jpg": {
+   "tag": "real",
+   "prob": 0.000287,
+   "gt": "real"
+  },
+  "5_801.jpg": {
+   "tag": "real",
+   "prob": 0.165599,
+   "gt": "real"
+  },
+  "5_812.jpg": {
+   "tag": "real",
+   "prob": 9.5e-05,
+   "gt": "real"
+  },
+  "5_821.jpg": {
+   "tag": "fake",
+   "prob": 0.99999,
+   "gt": "real"
+  },
+  "5_842.jpg": {
+   "tag": "real",
+   "prob": 1e-06,
+   "gt": "real"
+  },
+  "5_851.jpg": {
+   "tag": "fake",
+   "prob": 0.999865,
+   "gt": "real"
+  },
+  "5_855.jpg": {
+   "tag": "real",
+   "prob": 4.8e-05,
+   "gt": "real"
+  },
+  "5_862.jpg": {
+   "tag": "real",
+   "prob": 0.003842,
+   "gt": "real"
+  },
+  "5_865.jpg": {
+   "tag": "real",
+   "prob": 0.010476,
+   "gt": "real"
+  },
+  "5_868.jpg": {
+   "tag": "real",
+   "prob": 0.009334,
+   "gt": "real"
+  },
+  "5_906.jpg": {
+   "tag": "real",
+   "prob": 0.033835,
+   "gt": "real"
+  },
+  "5_919.jpg": {
+   "tag": "real",
+   "prob": 0.410026,
+   "gt": "real"
+  },
+  "5_970.jpg": {
+   "tag": "real",
+   "prob": 0.00832,
+   "gt": "real"
+  },
+  "5_974.jpg": {
+   "tag": "real",
+   "prob": 0.001116,
+   "gt": "real"
+  },
+  "6_000_003.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "6_012_026.jpg": {
+   "tag": "fake",
+   "prob": 0.999994,
+   "gt": "fake"
+  },
+  "6_035_036.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "6_044_945.jpg": {
+   "tag": "fake",
+   "prob": 0.99999,
+   "gt": "fake"
+  },
+  "6_227_169.jpg": {
+   "tag": "fake",
+   "prob": 0.988219,
+   "gt": "fake"
+  },
+  "6_288_321.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "6_306_278.jpg": {
+   "tag": "fake",
+   "prob": 0.999665,
+   "gt": "fake"
+  },
+  "6_376_381.jpg": {
+   "tag": "fake",
+   "prob": 0.999905,
+   "gt": "fake"
+  },
+  "6_380_358.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "6_389_480.jpg": {
+   "tag": "fake",
+   "prob": 0.999998,
+   "gt": "fake"
+  },
+  "6_425_485.jpg": {
+   "tag": "fake",
+   "prob": 0.997474,
+   "gt": "fake"
+  },
+  "6_467_462.jpg": {
+   "tag": "fake",
+   "prob": 0.999982,
+   "gt": "fake"
+  },
+  "6_517_521.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "6_529_633.jpg": {
+   "tag": "fake",
+   "prob": 0.99998,
+   "gt": "fake"
+  },
+  "6_608_675.jpg": {
+   "tag": "fake",
+   "prob": 0.999997,
+   "gt": "fake"
+  },
+  "6_625_650.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "6_724_725.jpg": {
+   "tag": "fake",
+   "prob": 0.999969,
+   "gt": "fake"
+  },
+  "6_732_691.jpg": {
+   "tag": "fake",
+   "prob": 0.999989,
+   "gt": "fake"
+  },
+  "6_755_759.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "6_865_739.jpg": {
+   "tag": "fake",
+   "prob": 0.999972,
+   "gt": "fake"
+  },
+  "6_880_135.jpg": {
+   "tag": "fake",
+   "prob": 0.999999,
+   "gt": "fake"
+  },
+  "6_896_128.jpg": {
+   "tag": "fake",
+   "prob": 1.0,
+   "gt": "fake"
+  },
+  "6_919_015.jpg": {
+   "tag": "fake",
+   "prob": 0.999997,
+   "gt": "fake"
+  }
+ }
+}

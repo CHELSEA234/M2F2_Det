@@ -26,8 +26,9 @@ def init_deepfake_branch(model):
         
 def merge_lora(args):
     model_name = get_model_name_from_path(args.model_path)
-    tokenizer, model, image_processor, context_len = load_deepfake_model(args.model_path, args.model_base, model_name, device_map='cpu')
-    model.load_deepfake_encoder(model.config.deepfake_model_path, verbose=True)
+    tokenizer, model, image_processor, context_len = load_deepfake_model(args.model_path, args.model_base, model_name, device_map='cpu',
+                                                                         deepfake_model_name=args.deepfake_model_name)
+    model.load_deepfake_encoder(args.deepfake_model_path or model.config.deepfake_model_path, verbose=True)
     # init_deepfake_branch(model)
     model.save_pretrained(args.save_model_path, safe_serialization=True)
     tokenizer.save_pretrained(args.save_model_path)
@@ -45,6 +46,10 @@ if __name__ == "__main__":
     parser.add_argument("--model-path", type=str, required=True)
     parser.add_argument("--model-base", type=str)
     parser.add_argument("--save-model-path", type=str, required=True)
+    parser.add_argument("--deepfake-model-path", type=str, default=None,
+                        help="stage-1 detector checkpoint; default: model.config.deepfake_model_path")
+    parser.add_argument("--deepfake-model-name", type=str, default=None, choices=["efficientnet_b4", "densenet121"],
+                        help="efficientnet_b4 or densenet121; default: the model config")
 
     args = parser.parse_args()
 

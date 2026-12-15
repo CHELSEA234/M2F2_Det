@@ -67,6 +67,7 @@ class ModelArguments:
     mm_patch_merge_type: Optional[str] = field(default='flat')
     mm_vision_select_feature: Optional[str] = field(default="patch")
     deepfake_ckpt_path: Optional[str]= field(default=None)
+    deepfake_model_name: Optional[str] = field(default=None)
     tune_deepfake_mlp_adapter: bool = field(default=False)
 
 
@@ -881,8 +882,12 @@ def train(attn_implementation=None):
                 **bnb_model_from_pretrained_args
             )
         else:
+            config = transformers.AutoConfig.from_pretrained(model_args.model_name_or_path)
+            if model_args.deepfake_model_name is not None:
+                config.deepfake_model_name = model_args.deepfake_model_name
             model = LlavaLlamaForCausalLMDeepfake.from_pretrained(
                 model_args.model_name_or_path,
+                config=config,
                 cache_dir=training_args.cache_dir,
                 attn_implementation=attn_implementation,
                 torch_dtype=(torch.bfloat16 if training_args.bf16 else None),

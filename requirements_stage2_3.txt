@@ -1,0 +1,15 @@
+# Stage 2 and stage 3 (LLaVA training, inference, evaluation), on top of stage 1:
+#   conda create -n M2F2_det python=3.10 -y
+#   conda activate M2F2_det
+#   pip install -r requirements_stage1.txt
+#   pip install -r requirements_stage2_3.txt
+# Training also needs the CUDA 11.8 toolkit (nvcc) for DeepSpeed's JIT-compiled ops.
+
+tokenizers==0.15.1
+sentencepiece==0.1.99
+accelerate==0.21.0
+peft==0.10.0
+deepspeed==0.12.6
+ninja==1.13.0
+# eval/eval_explanation.py
+pycocoevalcap==1.2

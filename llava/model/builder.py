@@ -167,8 +167,14 @@ def load_pretrained_model(model_path, model_base, model_name, load_8bit=False, l
     return tokenizer, model, image_processor, context_len
 
 
-def load_deepfake_model(model_path, model_base, model_name, load_8bit=False, load_4bit=False, device_map="auto", device="cuda", use_flash_attn=False, **kwargs):
+def load_deepfake_model(model_path, model_base, model_name, load_8bit=False, load_4bit=False, device_map="auto", device="cuda", use_flash_attn=False, deepfake_model_name=None, **kwargs):
     kwargs = {**kwargs}
+    from llava.model.language_model.llava_llama import LlavaConfig
+
+    def set_detector(cfg):
+        if deepfake_model_name is not None:
+            cfg.deepfake_model_name = deepfake_model_name
+        return cfg
 
     # if device != "cuda":
     #     kwargs['device_map'] = {"": device}
@@ -195,7 +201,7 @@ def load_deepfake_model(model_path, model_base, model_name, load_8bit=False, loa
             warnings.warn('There is `lora` in model name but no `model_base` is provided. If you are loading a LoRA model, please provide the `model_base` argument. Detailed instruction: https://github.com/haotian-liu/LLaVA#launch-a-model-worker-lora-weights-unmerged.')
         if 'lora' in model_name.lower() and model_base is not None:
             from llava.model.language_model.llava_llama import LlavaConfig
-            lora_cfg_pretrained = LlavaConfig.from_pretrained(model_path)
+            lora_cfg_pretrained = set_detector(LlavaConfig.from_pretrained(model_path))
             tokenizer = AutoTokenizer.from_pretrained(model_base, use_fast=False)
             print('Loading LLaVA from base model...')
             model = LlavaLlamaForCausalLMDeepfake.from_pretrained(model_base, low_cpu_mem_usage=False, config=lora_cfg_pretrained, **kwargs)
@@ -232,7 +238,7 @@ def load_deepfake_model(model_path, model_base, model_name, load_8bit=False, loa
             # this may be mm projector only
             print('Loading LLaVA from base model...')
             tokenizer = AutoTokenizer.from_pretrained(model_base, use_fast=False)
-            cfg_pretrained = AutoConfig.from_pretrained(model_path)
+            cfg_pretrained = set_detector(AutoConfig.from_pretrained(model_path))
             model = LlavaLlamaForCausalLMDeepfake.from_pretrained(model_base, low_cpu_mem_usage=False, config=cfg_pretrained, **kwargs)
 
             mm_projector_weights = torch.load(os.path.join(model_path, 'mm_projector.bin'), map_location='cpu')
@@ -244,6 +250,7 @@ def load_deepfake_model(model_path, model_base, model_name, load_8bit=False, loa
             model = LlavaLlamaForCausalLMDeepfake.from_pretrained(
                 model_path,
                 low_cpu_mem_usage=False,
+                config=set_detector(LlavaConfig.from_pretrained(model_path)),
                 **kwargs
             )
     else:

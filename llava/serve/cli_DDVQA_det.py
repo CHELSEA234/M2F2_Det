@@ -37,12 +37,20 @@ def main(args):
     # disable_torch_init()
 
     model_name = get_model_name_from_path(args.model_path)
-    tokenizer, model, image_processor, context_len = load_deepfake_model(args.model_path, args.model_base, model_name, args.load_8bit, args.load_4bit, device=args.device)
+    tokenizer, model, image_processor, context_len = load_deepfake_model(args.model_path, args.model_base, model_name, args.load_8bit, args.load_4bit, device=args.device,
+                                                                         deepfake_model_name=args.deepfake_model_name)
     model.eval()
     model = model.to('cuda')
-    model.load_deepfake_encoder(model.config.deepfake_model_path, verbose=True)    
+    model.load_deepfake_encoder(args.deepfake_model_path or model.config.deepfake_model_path, verbose=True)
+    tags, tag_template = {}, None
+    if args.tag_file and not model.use_stage1_detector:
+        print('densenet121: no text tag in the prompt')
+    elif args.tag_file:
+        tag_data = json.load(open(args.tag_file))
+        tags, tag_template = tag_data['tags'], tag_data['template']
+        print(f'Using text tags from {args.tag_file} ({len(tags)} images)')    
 
-    eccv_dataset_root = './utils/DDVQA_images/c40/test'
+    eccv_dataset_root = args.image_dir
     out_dir = 'outputs/DDVQA'
     os.makedirs(out_dir, exist_ok=True)
 
@@ -50,7 +58,7 @@ def main(args):
     image_files = []
     for root, dirs, files in os.walk(eccv_dataset_root):
         for file in files:
-            if file.lower().endswith(('.jpg')):
+            if file.lower().endswith(('.jpg')) and file.split('_')[0] not in set(args.exclude_prefixes):
                 image_files.append(os.path.join(root, file))
 
     if "llama-2" in model_name.lower():
@@ -78,7 +86,8 @@ def main(args):
         image = load_image(image_path)
         image_size = image.size
 
-        prompt = f"Assistant: A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions.###Human: <image>\n <deepfake>\n Determine the authenticity. Is the image real or fake? ###Assistant:"
+        tag_line = tag_template.format(tags[os.path.basename(image_fn)]['tag']) + "\n " if tags else ""
+        prompt = f"Assistant: A chat between a curious human and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the human's questions.###Human: <image>\n <deepfake>\n {tag_line}Determine the authenticity. Is the image real or fake? ###Assistant:"
         input_ids = tokenizer_hybrid_token(prompt, tokenizer, IMAGE_TOKEN_INDEX, DEEPFAKE_TOKEN_INDEX, return_tensors='pt').unsqueeze(0).to(model.device)
         with torch.inference_mode():
             output = model.generate(
@@ -103,7 +112,7 @@ def main(args):
             # "model_id": model_id,
             "metadata": {}
         }
-        with open(os.path.join(out_dir, 'DDVQA_det_c40.jsonl'), 'a') as f:
+        with open(os.path.join(out_dir, args.out_name or 'DDVQA_det.jsonl'), 'a') as f:
             f.write(json.dumps(answer) + '\n')
 
 
@@ -119,5 +128,13 @@ if __name__ == "__main__":
     parser.add_argument("--load-8bit", action="store_true")
     parser.add_argument("--load-4bit", action="store_true")
     parser.add_argument("--debug", action="store_true")
+    parser.add_argument("--image-dir", type=str, default="./utils/DDVQA_images/c23/test")
+    parser.add_argument("--exclude-prefixes", nargs="*", default=["2"], help="file-name prefixes to skip (2 = FaceShifter)")
+    parser.add_argument("--tag-file", type=str, default="./utils/DDVQA_tags/ddvqa_test_pred.json", help="tags from scripts/gen_tags.py")
+    parser.add_argument("--out-name", type=str, default=None, help="output file name in outputs/DDVQA")
+    parser.add_argument("--deepfake-model-name", type=str, default=None, choices=["efficientnet_b4", "densenet121"],
+                        help="densenet121 or efficientnet_b4; default: the model config")
+    parser.add_argument("--deepfake-model-path", type=str, default=None,
+                        help="detector weights; default: deepfake_model_path in the model config")
     args = parser.parse_args()
     main(args)

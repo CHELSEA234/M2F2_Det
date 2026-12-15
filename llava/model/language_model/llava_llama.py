@@ -15,6 +15,7 @@
 
 from typing import List, Optional, Tuple, Union
 
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -183,8 +184,25 @@ def build_deepfake_encoder(
         pretrained=pretrained
     )
     return model
-    
-    
+
+
+STAGE1_CLIP_NAME = "openai/clip-vit-large-patch14-336"
+STAGE1_DETECTOR_NAME = "efficientnet_b4"
+STAGE1_HIDDEN_SIZE = 1792
+
+DEEPFAKE_MODEL_NAMES = ('densenet121', 'efficientnet_b4')
+
+
+def build_stage1_detector():
+    from sequence.models.M2F2_Det.models.model import M2F2Det as Stage1M2F2Det
+    return Stage1M2F2Det(
+        clip_text_encoder_name=STAGE1_CLIP_NAME,
+        clip_vision_encoder_name=STAGE1_CLIP_NAME,
+        deepfake_encoder_name=STAGE1_DETECTOR_NAME,
+        hidden_size=STAGE1_HIDDEN_SIZE,
+    )
+
+
 class LlavaLlamaForCausalLMDummy(LlamaForCausalLM, LlavaMetaForCausalLM):
     config_class = LlavaConfig
 
@@ -607,16 +625,23 @@ class LlavaLlamaForCausalLMDeepfake(LlamaForCausalLM, LlavaMetaForCausalLM):
         self.vocab_size = config.vocab_size
         self.lm_head = nn.Linear(config.hidden_size, config.vocab_size, bias=False)
         self.deepfake_replicate = False
-        self.deepfake_encoder = build_deepfake_encoder(
-            # deepfake_encoder_name=config.deepfake_model_name,
-            vision_model_name=config.mm_vision_tower,
-            text_model_name=config.mm_vision_tower,
-            vision_dtype=torch.bfloat16,
-            text_dtype=torch.bfloat16,
-            deepfake_dtype=torch.bfloat16,
-            load_vision_encoder=False,
-            pretrained=False
-        )
+        self.deepfake_model_name = getattr(config, 'deepfake_model_name', None) or 'densenet121'
+        if self.deepfake_model_name not in DEEPFAKE_MODEL_NAMES:
+            raise ValueError(f'deepfake_model_name must be one of {DEEPFAKE_MODEL_NAMES}, got {self.deepfake_model_name}')
+        self.config.deepfake_model_name = self.deepfake_model_name
+        self.use_stage1_detector = self.deepfake_model_name == 'efficientnet_b4'
+        if self.use_stage1_detector:
+            self.deepfake_encoder = build_stage1_detector()
+        else:
+            self.deepfake_encoder = build_deepfake_encoder(
+                vision_model_name=config.mm_vision_tower,
+                text_model_name=config.mm_vision_tower,
+                vision_dtype=torch.bfloat16,
+                text_dtype=torch.bfloat16,
+                deepfake_dtype=torch.bfloat16,
+                load_vision_encoder=False,
+                pretrained=False
+            )
         for p in self.deepfake_encoder.parameters():
             p.requires_grad = False
         for p in self.model.vision_tower.parameters():
@@ -625,13 +650,45 @@ class LlavaLlamaForCausalLMDeepfake(LlamaForCausalLM, LlavaMetaForCausalLM):
         # Initialize weights and apply final processing
         self.processors = {
             "clip_processor": self.get_vision_tower().image_processor,
-            "deepfake_processor": self.get_vision_tower().image_processor,
         }
+        if not self.use_stage1_detector:
+            self.processors["deepfake_processor"] = self.get_vision_tower().image_processor
+        self.deepfake_transform = transforms.ToTensor()
         if self.config.mm_vision_select_feature != "cls_patch":
             raise ValueError("Only cls_patch is supported for mm_vision_select_feature.")
-        
+
     def load_deepfake_encoder(self, model_path, verbose=True):
-        ckpt = torch.load(model_path)
+        if not self.use_stage1_detector:
+            return self._load_densenet_encoder(model_path, verbose)
+        ckpt = torch.load(model_path, map_location='cpu')
+        if 'model_state_dict' in ckpt:
+            ckpt = ckpt['model_state_dict']
+        ckpt = {(k[len('module.'):] if k.startswith('module.') else k): v for k, v in ckpt.items()}
+        self.deepfake_encoder.float()
+        own = self.deepfake_encoder.state_dict()
+        plain_to_own = {k.replace('.base_layer.', '.'): k for k in own if '.lora_' not in k}
+        state_dict = {plain_to_own[k]: v.to(own[plain_to_own[k]].dtype) for k, v in ckpt.items() if k in plain_to_own}
+        self._stage1_fp32_state = {k: v.detach().clone().cpu() for k, v in state_dict.items()}
+        missing_keys, unexpected_keys = self.deepfake_encoder.load_state_dict(state_dict, strict=False)
+        missing_keys = [k for k in missing_keys if '.lora_' not in k]
+        unused_keys = [k for k in ckpt if k not in plain_to_own]
+        if verbose:
+            print(f'Load stage-1 deepfake encoder from {model_path}: {len(state_dict)} tensors')
+            print(f'Missing keys: {missing_keys}')
+            print(f'Unexpected/unused keys: {unexpected_keys + unused_keys}')
+        if missing_keys or unused_keys:
+            raise ValueError(f'Stage-1 checkpoint does not match the detector: missing {missing_keys[:5]}, unused {unused_keys[:5]}')
+        self.config.deepfake_model_path = model_path
+
+    def _load_densenet_encoder(self, model_path, verbose=True):
+        if not model_path or not os.path.isfile(model_path):
+            if verbose:
+                print(f'Deepfake encoder file not found ({model_path}); using the weights in the model checkpoint')
+            return
+        ckpt = torch.load(model_path, map_location='cpu')
+        if 'model_state_dict' in ckpt:
+            raise ValueError(f'{model_path} is a stage-1 (EfficientNet-B4) checkpoint, but deepfake_model_name '
+                             f'is densenet121; use --deepfake-model-name efficientnet_b4')
         state_dict = dict()
         for k, v in self.deepfake_encoder.state_dict().items():
             if k in ckpt:
@@ -641,16 +698,49 @@ class LlavaLlamaForCausalLMDeepfake(LlamaForCausalLM, LlavaMetaForCausalLM):
             print('Load deepfake encoder')
             print(f'Missing keys: {missing_keys}')
             print(f'Unexpected keys: {unexpected_keys}')
-            
-        
-        
+
     def get_model(self):
         return self.model
 
+    def prepare_deepfake_inputs(self, deepfake_inputs):
+        if not self.use_stage1_detector:
+            processed = [self.processors['deepfake_processor'].preprocess(x, return_tensors='pt')['pixel_values'][0]
+                         for x in deepfake_inputs]
+            return torch.stack(processed, dim=0).to(self.device)
+        tensors = []
+        for x in deepfake_inputs:
+            if isinstance(x, (list, tuple)):
+                x = x[0]
+            if not isinstance(x, torch.Tensor):
+                x = self.deepfake_transform(x.convert('RGB'))
+            tensors.append(x)
+        return torch.stack(tensors, dim=0).to(self.device, dtype=torch.float32)
+
+    def detect_deepfake(self, deepfake_inputs):
+        if any(p.dtype != torch.float32 for p in self.deepfake_encoder.parameters()):
+            self.deepfake_encoder.float()
+            fp32_state = getattr(self, '_stage1_fp32_state', None)
+            if fp32_state is not None:
+                self.deepfake_encoder.load_state_dict(fp32_state, strict=False)
+            self.deepfake_encoder.cached_clip_text_features = None
+        for blk in self.deepfake_encoder.bridge_adapter:
+            if blk.norm1.weight.dtype != torch.float32:
+                blk.float()
+                blk.attn.to(torch.bfloat16)
+        if self.deepfake_encoder.training:
+            self.deepfake_encoder.eval()
+        with torch.no_grad():
+            pred = self.deepfake_encoder(deepfake_inputs.float(), use_cached_clip_text_features=True,
+                                         return_dict=True)['pred']
+        return pred.float()
+
     def encode_deepfake_tokens(self, deepfake_inputs):
-        out = self.deepfake_encoder(**deepfake_inputs).unsqueeze(1)    # [B, 1, 2]
+        if self.use_stage1_detector:
+            out = self.detect_deepfake(deepfake_inputs).unsqueeze(1)    # [B, 1, 2]
+        else:
+            out = self.deepfake_encoder(**deepfake_inputs).unsqueeze(1)    # [B, 1, 2]
         out = F.softmax(out, dim=-1)
-        
+
         out = out.to(self.deepfake_projector[0].weight.dtype)
         if self.deepfake_replicate:
             out = torch.repeat_interleave(out, 200, dim=1)
@@ -688,10 +778,7 @@ class LlavaLlamaForCausalLMDeepfake(LlamaForCausalLM, LlavaMetaForCausalLM):
                     image_tensor = image_tensor.to(self.device, dtype=torch.float16)
             if deepfake_inputs is not None:
                 if isinstance(deepfake_inputs, list):
-                    deepfake_processed_inputs = []
-                    for deepfake_input in deepfake_inputs:
-                        deepfake_processed_inputs.append(self.processors['deepfake_processor'].preprocess(deepfake_input, return_tensors='pt')['pixel_values'][0])
-                    deepfake_processed_inputs = torch.stack(deepfake_processed_inputs, dim=0).to(self.device)
+                    deepfake_processed_inputs = self.prepare_deepfake_inputs(deepfake_inputs)
                 else:
                     raise notImplementedError
             (
@@ -748,10 +835,7 @@ class LlavaLlamaForCausalLMDeepfake(LlamaForCausalLM, LlavaMetaForCausalLM):
                     image_tensor = image_tensor.to(self.device, dtype=torch.float16)
             if deepfake_inputs is not None:
                 if isinstance(deepfake_inputs, list):
-                    deepfake_processed_inputs = []
-                    for deepfake_input in deepfake_inputs:
-                        deepfake_processed_inputs.append(self.processors['deepfake_processor'].preprocess(deepfake_input, return_tensors='pt')['pixel_values'][0])
-                    deepfake_processed_inputs = torch.stack(deepfake_processed_inputs, dim=0).to(self.device)
+                    deepfake_processed_inputs = self.prepare_deepfake_inputs(deepfake_inputs)
                 else:
                     raise notImplementedError
             (
@@ -862,13 +946,16 @@ class LlavaLlamaForCausalLMDeepfake(LlamaForCausalLM, LlavaMetaForCausalLM):
         else:
             raise NotImplementedError('Unsupported mm_vision_select_feature:', self.config.mm_vision_select_feature)
         if deepfake_inputs is not None:
-            deepfake_outs = self.encode_deepfake_tokens(
-                {
-                    "images": deepfake_inputs,
-                    "clip_vision_features": torch.cat([v_image_cls.unsqueeze(1), v_image_features], dim=1),
-                    "use_cached_clip_text_features": True
-                }
-            )
+            if self.use_stage1_detector:
+                deepfake_outs = self.encode_deepfake_tokens(deepfake_inputs)
+            else:
+                deepfake_outs = self.encode_deepfake_tokens(
+                    {
+                        "images": deepfake_inputs,
+                        "clip_vision_features": torch.cat([v_image_cls.unsqueeze(1), v_image_features], dim=1),
+                        "use_cached_clip_text_features": True
+                    }
+                )
             
         # TODO: image start / end is not implemented here to support pretraining.
         if getattr(self.config, 'tune_mm_mlp_adapter', False) and getattr(self.config, 'mm_use_im_start_end', False):

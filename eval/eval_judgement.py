@@ -1,5 +1,7 @@
 import os
 import json
+import os
+import re
 import argparse
 
 def compute_acc_F1(gt_lst, pred_lst):
@@ -35,16 +37,17 @@ def get_gt_lst(file_path):
             line = json.loads(line)
 
             answer = line['text'].lower().strip()
-            if 'real' in answer:
+            m = re.search(r'\b(real|fake)\b', answer)
+            if m and m.group(1) == 'real':
                 pred_lst.append(0)
-            elif 'fake' in answer or 'computer-generated' in answer:
+            elif m or 'computer-generated' in answer:
                 pred_lst.append(1)
             else:
                 print(line['image'])
                 print(answer)
                 continue
 
-            if line['image'].startswith('./utils/DDVQA_images/c40/test/5'):
+            if os.path.basename(line['image']).startswith('5'):
                 gt_lst.append(0)
             else:
                 gt_lst.append(1)

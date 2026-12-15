@@ -45,7 +45,7 @@ class ModelWorker:
     def __init__(self, controller_addr, worker_addr,
                  worker_id, no_register,
                  model_path, model_base, model_name,
-                 load_8bit, load_4bit, device, use_flash_attn=False):
+                 load_8bit, load_4bit, device, use_flash_attn=False, deepfake_model_name=None):
         self.controller_addr = controller_addr
         self.worker_addr = worker_addr
         self.worker_id = worker_id
@@ -63,7 +63,8 @@ class ModelWorker:
         self.device = device
         logger.info(f"Loading the model {self.model_name} on worker {worker_id} ...")
         self.tokenizer, self.model, self.image_processor, self.context_len = load_deepfake_model(
-            model_path, model_base, self.model_name, load_8bit, load_4bit, device=self.device, use_flash_attn=use_flash_attn)
+            model_path, model_base, self.model_name, load_8bit, load_4bit, device=self.device, use_flash_attn=use_flash_attn,
+            deepfake_model_name=deepfake_model_name)
         self.is_multimodal = 'llava' in self.model_name.lower()
         # self.model_name = self.model_name.split('-', maxsplit=2)[0]    # choose the name prefix
         self.model_name = 'M2F2-Det'
@@ -271,6 +272,8 @@ if __name__ == "__main__":
     parser.add_argument("--load-8bit", action="store_true")
     parser.add_argument("--load-4bit", action="store_true")
     parser.add_argument("--use-flash-attn", action="store_true")
+    parser.add_argument("--deepfake-model-name", type=str, default=None, choices=["densenet121", "efficientnet_b4"],
+                        help="densenet121 or efficientnet_b4; default: the model config")
     args = parser.parse_args()
     logger.info(f"args: {args}")
 
@@ -287,5 +290,6 @@ if __name__ == "__main__":
                          args.load_8bit,
                          args.load_4bit,
                          args.device,
-                         use_flash_attn=args.use_flash_attn)
+                         use_flash_attn=args.use_flash_attn,
+                         deepfake_model_name=args.deepfake_model_name)
     uvicorn.run(app, host=args.host, port=args.port, log_level="info")

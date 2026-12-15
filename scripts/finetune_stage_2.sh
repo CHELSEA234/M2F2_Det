@@ -3,25 +3,27 @@ source ~/.bashrc
 conda activate M2F2_det
 current_path=$(pwd)
 export PYTHONPATH="$current_path:$PYTHONPATH"
+export WANDB_MODE=disabled
 # export NCCL_P2P_DISABLE="1"
 # export NCCL_IB_DISABLE="1"
 
-CUDA_NUM=1,2,3,4,5,7
-MODEL_VERSION="./checkpoints/llava-1.5-7b-deepfake-rand-proj-v1"
-DATA_PATH="./utils/DDVQA_split/c40/train_DDVQA_format_judge_only.json"
-IMG_FOLDER="./utils/DDVQA_images/c40/train"
-OUTPUT_DIR="./checkpoints/llava-v1.5-7b-deepfake_stage-2-proj"
-DEEPFAKE_CKPT_PATH="./utils/weights/M2F2_Det_densenet121.pth"
+CUDA_NUM=${CUDA_NUM:-0,1}
+MODEL_VERSION="./checkpoints/stage_2/llava-v1.5-7b-M2F2-Det-rand-proj"
+DATA_PATH="./utils/DDVQA_split/ddvqa/train_judge_only_tag.json"
+IMG_FOLDER="./utils/DDVQA_images/c23/train"
+OUTPUT_DIR="./checkpoints/stage_2/llava-v1.5-7b-M2F2-Det-stage-2-delta"
+DEEPFAKE_CKPT_PATH="./checkpoints/stage_1_ddvqa_aug/last.pth"
 VISION_TOWER="openai/clip-vit-large-patch14-336"
 
-deepspeed --include localhost:$CUDA_NUM --master_port 29801 llava/train/train_deepfake.py \
+env -u CUDA_VISIBLE_DEVICES deepspeed --include localhost:$CUDA_NUM --master_port 29811 llava/train/train_deepfake.py \
     --deepspeed ./scripts/zero2.json \
-    --model_name_or_path  $MODEL_VERSION\
+    --model_name_or_path $MODEL_VERSION \
     --version v1 \
     --data_path $DATA_PATH \
     --image_folder $IMG_FOLDER \
     --vision_tower $VISION_TOWER \
     --deepfake_ckpt_path $DEEPFAKE_CKPT_PATH \
+    --deepfake_model_name efficientnet_b4 \
     --tune_mm_mlp_adapter False \
     --freeze_mm_mlp_adapter True \
     --freeze_backbone True \
@@ -39,7 +41,7 @@ deepspeed --include localhost:$CUDA_NUM --master_port 29801 llava/train/train_de
     --gradient_accumulation_steps 1 \
     --evaluation_strategy "no" \
     --save_strategy "steps" \
-    --save_steps 9 \
+    --save_steps 100000 \
     --save_total_limit 1 \
     --learning_rate 2e-5 \
     --weight_decay 0. \
@@ -51,4 +53,4 @@ deepspeed --include localhost:$CUDA_NUM --master_port 29801 llava/train/train_de
     --gradient_checkpointing True \
     --dataloader_num_workers 4 \
     --lazy_preprocess True \
-    # --report_to wandb
+    --report_to none

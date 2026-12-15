@@ -1,0 +1,28 @@
+# Stage 1 only: M2F2_Det_API.py, stage_1_detection.py, stage_1_detection_inference.py
+# Linux, NVIDIA GPU, Python 3.10:
+#   conda create -n M2F2_det_stage1 python=3.10 -y
+#   conda activate M2F2_det_stage1
+#   pip install -r requirements_stage1.txt
+
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.0.1+cu118
+torchvision==0.15.2+cu118
+# prebuilt wheel (torch 2.0, CUDA 11.8, Python 3.10): no compiling
+flash-attn @ https://github.com/Dao-AILab/flash-attention/releases/download/v2.5.7/flash_attn-2.5.7+cu118torch2.0cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+einops==0.6.1
+transformers==4.37.0
+numpy==1.26.4
+pillow==11.1.0
+opencv-python-headless==4.9.0.80
+scipy==1.15.3
+scikit-image==0.25.0
+h5py==3.11.0
+
+# stage-1 training / FF++ evaluation scripts only
+pandas==2.2.2
+scikit-learn==1.2.2
+tensorboardX==2.6.2.2
+tqdm==4.66.2
+
+# face cropping for raw images (M2F2_Det_API.py crop_face=True): prebuilt dlib wheel, no compiling
+dlib-bin==20.0.1.post1
