@@ -1,11 +1,12 @@
 # Rethinking Vision-Language Model in Face Forensics: Multi-Modal Interpretable Forged Face Detector
 
-![arXiv](https://img.shields.io/badge/Arxiv-2503.20188-b31b1b.svg?logo=arXiv) 
-![License](https://img.shields.io/badge/License-MIT%20-yellow) 
-![hf_space](https://img.shields.io/badge/🤗-Huggingface%20Checkpoint-blue.svg)
+[![arXiv](https://img.shields.io/badge/Arxiv-2503.20188-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2503.20188) 
+[![License](https://img.shields.io/badge/License-MIT%20-yellow)](./LICENSE) 
+[![hf_space](https://img.shields.io/badge/🤗-Huggingface%20Checkpoint-blue.svg)](https://huggingface.co/CHELSEA234/llava-v1.5-7b-M2F2-Det)
+<br>
 
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=CHELSEA234.M2F2_Det)
-![Home Page](https://img.shields.io/badge/project_page-m2f2_det-cyan)
+[![Home Page](https://img.shields.io/badge/project_page-m2f2_det-cyan)](https://m2f2-net.github.io/M2F2-Page/)
 
 This repository contains the implementation and datasets for the paper: Rethinking Vision-Language Model in Face Forensics: Multi-Modal Interpretable Forged Face Detector. 
 
